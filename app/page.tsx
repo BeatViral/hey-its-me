@@ -55,10 +55,11 @@ export default function LandingPage() {
               <span className="gradient-text">Your calls — handled.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-soft">
-              Create your AI from your own voice. It calls and answers your family, friends, and
-              errands on WhatsApp — has a <b className="text-ink">real</b> conversation, records it,
-              and sends you the summary. When their AI calls you, you’ll know you’re talking to their
-              AI side.
+              Create an AI call proxy that can check in with family, catch up with friends, call the
+              pharmacy, follow up on deliveries, chase tradies, confirm bookings, and answer calls on
+              your behalf. Every call starts with <b className="text-ink">clear AI disclosure</b>,
+              every conversation is <b className="text-ink">summarized for you</b>, and anything
+              important gets <b className="text-ink">escalated back to you</b>.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/onboarding" className="btn-primary w-full px-7 py-4 text-base sm:w-auto">
@@ -69,7 +70,7 @@ export default function LandingPage() {
               </a>
             </div>
             <p className="mt-6 text-sm font-semibold text-ink-muted">
-              🔒 Never impersonates. Always represents. You’ll always know it’s an AI.
+              🔒 Never impersonates. Always represents.
             </p>
           </div>
 
