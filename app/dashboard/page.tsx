@@ -30,6 +30,18 @@ export default function DashboardPage() {
 
   const openEscalations = escalations.filter((e) => e.status === 'open');
 
+  // "Today your proxy kept life moving" — turn recent conversations into
+  // human, value-forward highlights for the dashboard hero.
+  const keptMoving = conversations.slice(0, 3).map((c) => {
+    const contact = contacts.find((x) => x.id === c.contact_id);
+    const name = contact?.name ?? 'someone';
+    let text: string;
+    if (c.recipient_requested_human_followup) text = `Flagged ${name} for a personal follow-up`;
+    else if (contact && (contact.circle === 'Services' || contact.circle === 'Health / Care')) text = `Confirmed ${name} details`;
+    else text = `Checked in with ${name}`;
+    return { id: c.id, text, urgency: c.urgency_level };
+  });
+
   const tempBuckets = {
     Warm: contacts.filter((c) => c.relationship_temperature === 'Warm').length,
     'Needs follow-up': contacts.filter((c) => c.relationship_temperature === 'Needs follow-up').length,
@@ -57,6 +69,31 @@ export default function DashboardPage() {
             {openEscalations.map((e) => (
               <p key={e.id}>• {e.message}</p>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Hero: today your proxy kept life moving */}
+      {keptMoving.length > 0 && (
+        <div className="glow-ring mb-6 overflow-hidden rounded-4xl bg-freedom-gradient p-6 text-white shadow-lift sm:p-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">Today</p>
+              <h2 className="mt-1 text-2xl font-extrabold sm:text-3xl">
+                Your proxy kept {keptMoving.length} {keptMoving.length === 1 ? 'thing' : 'things'} moving.
+              </h2>
+              <div className="mt-5 grid gap-2 sm:grid-cols-3">
+                {keptMoving.map((k) => (
+                  <div key={k.id} className="flex items-start gap-2 rounded-2xl bg-white/15 px-4 py-3 backdrop-blur">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-aurora-indigo">✓</span>
+                    <span className="text-sm font-semibold">{k.text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <Link href="/summaries" className="btn-amber shrink-0 self-start lg:self-center">
+              See what happened →
+            </Link>
           </div>
         </div>
       )}

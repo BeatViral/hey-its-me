@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AppShell, PageHeader } from '@/components/layout/AppShell';
 import { Badge, UrgencyBadge } from '@/components/ui/Badge';
@@ -77,6 +77,18 @@ export default function CallRoomPage() {
     setVisibleLines(0);
     setConversation(null);
   }
+
+  // Auto-play the live transcript so the demo feels alive, then roll into the summary.
+  useEffect(() => {
+    if (phase !== 'live' || !conversation) return;
+    if (visibleLines < conversation.transcript.length) {
+      const t = setTimeout(() => setVisibleLines((v) => v + 1), 1500);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => endCall(), 1600);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, conversation, visibleLines]);
 
   return (
     <AppShell>
@@ -173,11 +185,20 @@ export default function CallRoomPage() {
                   </div>
                 </div>
               ))}
+              {visibleLines < conversation.transcript.length && (
+                <div className={conversation.transcript[visibleLines]?.speaker === 'AI' ? '' : 'flex justify-end'}>
+                  <div className="inline-flex items-center gap-1 rounded-2xl bg-canvas-sunken px-4 py-3">
+                    <span className="h-2 w-2 animate-pulseGlow rounded-full bg-aurora-indigo" />
+                    <span className="h-2 w-2 animate-pulseGlow rounded-full bg-aurora-indigo" style={{ animationDelay: '0.2s' }} />
+                    <span className="h-2 w-2 animate-pulseGlow rounded-full bg-aurora-indigo" style={{ animationDelay: '0.4s' }} />
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
               <button onClick={nextLine} className="btn-primary">
-                {visibleLines < conversation.transcript.length ? 'Continue →' : 'End & summarize'}
+                {visibleLines < conversation.transcript.length ? 'Skip ahead →' : 'End & summarize'}
               </button>
               <button onClick={() => { const c = simulateConversation(user, contact, rule); setConversation(c); setVisibleLines(1); }} className="btn-ghost">↻ Regenerate</button>
               <button onClick={reset} className="btn-ghost text-alert">Stop call</button>
@@ -196,7 +217,16 @@ export default function CallRoomPage() {
             {(conversation.urgency_level === 'High' || conversation.urgency_level === 'Emergency') && (
               <p className="mt-3 rounded-2xl bg-alert/8 p-3 text-sm font-semibold text-alert">This may require your personal attention.</p>
             )}
-            <h2 className="mt-4 text-lg font-extrabold text-ink">Call with {contact.name}</h2>
+
+            {/* Emotional payoff — the human recap before the structured data */}
+            <div className="mt-4 rounded-3xl bg-gradient-to-br from-aurora-indigo/10 via-white to-white p-5">
+              <p className="text-2xl font-extrabold text-ink">{leadHeadline(conversation, contact.name)}</p>
+              {leadStory(conversation).map((s, i) => (
+                <p key={i} className="mt-1 text-sm text-ink-soft">{s}</p>
+              ))}
+            </div>
+
+            <h2 className="mt-5 text-lg font-extrabold text-ink">Call with {contact.name}</h2>
             <p className="mt-1 text-sm text-ink-soft">{conversation.summary}</p>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -222,6 +252,20 @@ export default function CallRoomPage() {
       )}
     </AppShell>
   );
+}
+
+function leadHeadline(conv: SimulatedConversation, name: string): string {
+  if (conv.recipient_requested_stop) return `${name} asked us to stop.`;
+  if (conv.urgency_level === 'High' || conv.urgency_level === 'Emergency') return `${name} — needs your attention.`;
+  return `${name} answered.`;
+}
+
+function leadStory(conv: SimulatedConversation): string[] {
+  const lines: string[] = [];
+  lines.push(`They sounded ${conv.mood.toLowerCase()}.`);
+  if (conv.action_items[0]) lines.push(conv.action_items[0] + '.');
+  else if (conv.key_points[0]) lines.push(conv.key_points[0] + '.');
+  return lines;
 }
 
 function PreviewRow({ label, value, ok }: { label: string; value: string; ok?: boolean }) {

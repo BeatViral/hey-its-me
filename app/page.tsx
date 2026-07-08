@@ -53,11 +53,11 @@ export default function LandingPage() {
               ✦ The AI presence layer for human life
             </span>
             <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl">
-              Be present, even when{' '}
-              <span className="gradient-text">life gets too loud.</span>
+              Never miss a call, follow-up,{' '}
+              <span className="gradient-text">or check-in again.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-soft">
-              Hey It’s Me is your AI proxy for calls, check-ins, errands, and follow-ups. It reaches
+              Hey It’s Me is your AI proxy for calls, errands, and relationship check-ins. It reaches
               out on your behalf, clearly identifies itself, and sends you the summary.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -93,6 +93,46 @@ export default function LandingPage() {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Before / After story */}
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="mb-8 text-center">
+          <p className="section-eyebrow mb-2">One check-in, told in human terms</p>
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink">
+            From “I keep meaning to” → to done.
+          </h2>
+        </div>
+        <div className="grid items-stretch gap-4 md:grid-cols-3">
+          <div className="card-tight flex flex-col justify-between">
+            <span className="chip self-start bg-alert/10 text-alert">Before</span>
+            <p className="mt-4 text-lg font-semibold text-ink">
+              “I haven’t called Ahmed in six months.”
+            </p>
+            <p className="mt-2 text-sm text-ink-muted">The follow-up you keep meaning to do — and never quite get to.</p>
+          </div>
+
+          <div className="card-tight flex flex-col justify-between bg-gradient-to-br from-aurora-indigo/10 via-white to-white ring-1 ring-aurora-indigo/20">
+            <span className="chip self-start bg-aurora-indigo/10 text-aurora-indigo">Hey It’s Me</span>
+            <div className="mt-4">
+              <p className="rounded-2xl bg-white/80 px-4 py-3 text-sm text-ink-soft shadow-soft">
+                “Hi, this is <b>Mahmood’s AI assistant</b>, reaching out on his behalf to see how you’ve been.”
+              </p>
+              <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-safe-deep">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-safe text-white">✓</span>
+                AI check-in completed
+              </p>
+            </div>
+          </div>
+
+          <div className="card-tight flex flex-col justify-between">
+            <span className="chip self-start bg-safe/15 text-safe-deep">After</span>
+            <p className="mt-4 text-lg font-semibold text-ink">
+              “Ahmed asked about your project and wants a weekend call.”
+            </p>
+            <p className="mt-2 text-sm text-ink-muted">You get the summary and the one action that needs you personally.</p>
           </div>
         </div>
       </section>

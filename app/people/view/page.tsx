@@ -125,14 +125,18 @@ function ContactDetail() {
           {contactConvos.length === 0 ? (
             <p className="text-sm text-ink-muted">No conversations yet.</p>
           ) : (
-            <div className="space-y-3">
+            <div className="relative space-y-4 pl-6">
+              <span className="absolute left-[7px] top-2 bottom-2 w-px bg-ink/10" aria-hidden />
               {contactConvos.map((c) => (
-                <div key={c.id} className="rounded-2xl bg-canvas-sunken p-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm font-bold text-ink">{c.channel} · {dateTime(c.created_at)}</p>
-                    <UrgencyBadge value={c.urgency_level} />
+                <div key={c.id} className="relative">
+                  <span className="absolute -left-6 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-freedom-gradient text-[9px] text-white shadow-glow">●</span>
+                  <div className="rounded-2xl bg-canvas-sunken p-4">
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm font-bold text-ink">{c.channel} · {dateTime(c.created_at)}</p>
+                      <UrgencyBadge value={c.urgency_level} />
+                    </div>
+                    <p className="mt-1 text-sm text-ink-soft">{c.summary}</p>
                   </div>
-                  <p className="mt-1 text-sm text-ink-soft">{c.summary}</p>
                 </div>
               ))}
             </div>
