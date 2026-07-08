@@ -2,20 +2,18 @@ import Link from 'next/link';
 import { Logo } from '@/components/ui/Logo';
 
 const USE_CASES = [
-  { icon: '☎', title: 'Call Mum every Sunday', text: 'A warm weekly check-in that keeps family close.' },
+  { icon: '☎', title: 'Family & friend catch-ups', text: 'It calls the people you love on a schedule and keeps them close.' },
   { icon: '❋', title: 'Check in with old friends', text: 'Reconnect before relationships quietly fade.' },
-  { icon: '◈', title: 'Follow up with clients', text: 'Never let a warm lead go cold again.' },
-  { icon: '✚', title: 'Call pharmacy or tradies', text: 'Handle the small admin calls you keep putting off.' },
-  { icon: '⛟', title: 'Coordinate deliveries', text: 'Confirm times and details without the back-and-forth.' },
-  { icon: '❐', title: 'Summarize conversations', text: 'Get clean notes and action items every time.' },
+  { icon: '⧉', title: 'Group chats', text: 'Join a group call — with people, or with their AIs.' },
+  { icon: '⛟', title: 'Deliveries, food & groceries', text: 'Order, confirm, and chase without the back-and-forth.' },
+  { icon: '✚', title: 'Meds, bookings & refills', text: 'The little admin calls you keep putting off — handled.' },
+  { icon: '❐', title: 'Recorded + summarized', text: 'Every conversation captured, transcribed, and summed up.' },
 ];
 
 const STEPS = [
-  { n: '01', title: 'Add your people', text: 'Import or add contacts and sort them into relationship circles.' },
-  { n: '02', title: 'Set rules', text: 'Decide who to reach, how often, and what your proxy should say.' },
-  { n: '03', title: 'Approve outreach', text: 'Review exactly who will be contacted and why before anything happens.' },
-  { n: '04', title: 'Your proxy reaches out', text: 'It opens with clear AI disclosure, asks permission, and stays warm.' },
-  { n: '05', title: 'You get the summary', text: 'Mood, key points, action items, and anything that needs you personally.' },
+  { n: '01', title: 'Create your AI', text: 'A few minutes with your voice, and it sounds and speaks like you.' },
+  { n: '02', title: 'It calls & answers for you', text: 'On WhatsApp, on a schedule, or whenever you can’t pick up — a real conversation, on your behalf.' },
+  { n: '03', title: 'You get the recording + summary', text: 'Every conversation captured, transcribed, and summed up. You never miss a thing.' },
 ];
 
 const TIERS = [
@@ -40,7 +38,7 @@ export default function LandingPage() {
             <Link href="/dashboard" className="hover:text-ink">Sign in</Link>
           </nav>
           <Link href="/onboarding" className="btn-primary px-4 py-2.5 text-xs sm:text-sm">
-            Create My Proxy
+            Create My AI
           </Link>
         </div>
       </header>
@@ -50,26 +48,28 @@ export default function LandingPage() {
         <div className="mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
           <div className="mx-auto max-w-3xl text-center">
             <span className="chip mx-auto mb-6 bg-white/80 text-aurora-indigo shadow-soft">
-              ✦ The AI presence layer for human life
+              ✦ An answering machine for the next generation
             </span>
             <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl">
-              Never miss a call, follow-up,{' '}
-              <span className="gradient-text">or check-in again.</span>
+              Your AI. Your voice.{' '}
+              <span className="gradient-text">Your calls — handled.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-soft">
-              Hey It’s Me is your AI proxy for calls, errands, and relationship check-ins. It reaches
-              out on your behalf, clearly identifies itself, and sends you the summary.
+              Create your AI from your own voice. It calls and answers your family, friends, and
+              errands on WhatsApp — has a <b className="text-ink">real</b> conversation, records it,
+              and sends you the summary. When their AI calls you, you’ll know you’re talking to their
+              AI side.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/onboarding" className="btn-primary w-full px-7 py-4 text-base sm:w-auto">
-                Create My Proxy
+                Create My AI
               </Link>
               <a href="#how" className="btn-ghost w-full px-7 py-4 text-base sm:w-auto">
                 See How It Works
               </a>
             </div>
             <p className="mt-6 text-sm font-semibold text-ink-muted">
-              🔒 Never impersonates. Always represents.
+              🔒 Never impersonates. Always represents. You’ll always know it’s an AI.
             </p>
           </div>
 
@@ -94,6 +94,32 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Two-sided: you talk to their AI, they talk to yours */}
+      <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+        <div className="glow-ring rounded-4xl bg-gradient-to-br from-aurora-indigo/10 via-white to-white p-8 text-center shadow-lift sm:p-12">
+          <p className="section-eyebrow mb-3">The new way to stay in touch</p>
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            You talk to their AI. They talk to yours.
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-ink-soft">
+            When you call someone, their AI can answer and catch you up. When they call you, yours
+            does the same. Two people who could never sync up… finally stay in touch — and nobody
+            misses a thing.
+          </p>
+          <div className="mx-auto mt-8 grid max-w-2xl gap-4 sm:grid-cols-2">
+            <div className="rounded-3xl border border-white/70 bg-white/80 p-5 text-left shadow-soft">
+              <p className="text-sm font-bold text-ink">You → their AI</p>
+              <p className="mt-1 text-sm text-ink-muted">“Hi, this is Layla’s AI. She’s in a meeting — want me to take a message and have her call you back?”</p>
+            </div>
+            <div className="rounded-3xl border border-white/70 bg-white/80 p-5 text-left shadow-soft">
+              <p className="text-sm font-bold text-ink">Them → your AI</p>
+              <p className="mt-1 text-sm text-ink-muted">“Hi, this is Mahmood’s AI, calling to check in on his behalf. Is now a good time?”</p>
+            </div>
+          </div>
+          <p className="mt-6 text-sm font-semibold text-ink-muted">It’s not pretending to be them. It’s their AI, answering for them.</p>
         </div>
       </section>
 
@@ -165,9 +191,9 @@ export default function LandingPage() {
       <section id="how" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="mb-10 text-center">
           <p className="section-eyebrow mb-2">How it works</p>
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink">Five calm steps</h2>
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink">Three simple steps</h2>
         </div>
-        <div className="grid gap-4 md:grid-cols-5">
+        <div className="grid gap-4 md:grid-cols-3">
           {STEPS.map((s) => (
             <div key={s.n} className="card-tight">
               <p className="gradient-text text-2xl font-extrabold">{s.n}</p>
@@ -183,7 +209,7 @@ export default function LandingPage() {
         <div className="mb-10 text-center">
           <p className="section-eyebrow mb-2">Use cases</p>
           <h2 className="text-3xl font-extrabold tracking-tight text-ink">
-            Your AI proxy for calls, check-ins, errands, and follow-ups.
+            Your AI can call anyone — for anything.
           </h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -288,13 +314,14 @@ export default function LandingPage() {
       <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
         <div className="glow-ring rounded-4xl bg-freedom-gradient p-10 text-center text-white shadow-lift sm:p-14">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Build the proxy that keeps you present.
+            Create the AI that answers for you.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-white/85">
-            Set it up in minutes. It represents you clearly, follows up reliably, and keeps you safe.
+            A few minutes to set up. It calls, answers, and catches you up — so you never miss a
+            conversation again.
           </p>
           <Link href="/onboarding" className="btn-amber mt-8 px-8 py-4 text-base">
-            Create My Proxy
+            Create My AI
           </Link>
         </div>
       </section>
