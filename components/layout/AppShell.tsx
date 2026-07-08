@@ -84,6 +84,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <p className="mt-3 text-[11px] leading-relaxed text-ink-muted">
               Never impersonates. Always represents.
             </p>
+            <p className="mt-3 border-t border-ink/5 pt-3 text-[10px] leading-relaxed text-ink-muted">
+              © {new Date().getFullYear()} Beat Viral. Hey It’s Me™.<br />
+              <a href="mailto:mahmoodkhanteam@gmail.com" className="hover:underline">mahmoodkhanteam@gmail.com</a>
+            </p>
           </div>
         </aside>
 

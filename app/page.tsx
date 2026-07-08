@@ -328,9 +328,26 @@ export default function LandingPage() {
       </section>
 
       <footer className="border-t border-white/60 bg-canvas/70 py-10 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
-          <Logo />
-          <p className="text-xs text-ink-muted">Never impersonates. Always represents. · Demo MVP</p>
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 sm:px-6">
+          <div className="flex w-full flex-col items-center justify-between gap-4 sm:flex-row">
+            <Logo />
+            <p className="text-xs text-ink-muted">Never impersonates. Always represents. · Demo MVP</p>
+          </div>
+          <div className="w-full border-t border-ink/5 pt-4 text-center text-xs text-ink-muted">
+            <p>
+              Hey It’s Me™ — a product of <span className="font-semibold text-ink-soft">Beat Viral</span>.
+            </p>
+            <p className="mt-1">
+              © {new Date().getFullYear()} Beat Viral. All rights reserved. Hey It’s Me™ and “Never
+              impersonates. Always represents.”™ are trademarks of Beat Viral.
+            </p>
+            <p className="mt-1">
+              Contact:{' '}
+              <a href="mailto:mahmoodkhanteam@gmail.com" className="font-semibold text-aurora-indigo hover:underline">
+                mahmoodkhanteam@gmail.com
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
     </div>
