@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas text-ink antialiased;
+  background-image: radial-gradient(
+      55% 45% at 12% 0%,
+      rgba(91, 91, 240, 0.08) 0%,
+      rgba(91, 91, 240, 0) 60%
+    ),
+    radial-gradient(45% 40% at 95% 5%, rgba(34, 211, 238, 0.08) 0%, rgba(34, 211, 238, 0) 55%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .card {
+    @apply rounded-4xl border border-white/70 bg-canvas-card/90 p-6 shadow-soft backdrop-blur;
+  }
+
+  .card-tight {
+    @apply rounded-3xl border border-white/70 bg-canvas-card/90 p-5 shadow-soft backdrop-blur;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition;
+  }
+
+  .btn-primary {
+    @apply btn bg-freedom-gradient text-white shadow-glow hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-amber {
+    @apply btn bg-amber text-ink shadow-soft hover:brightness-105 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink/10 bg-white/70 text-ink hover:bg-white;
+  }
+
+  .btn-safe {
+    @apply btn bg-safe text-white shadow-soft hover:brightness-105 active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply btn bg-alert text-white shadow-soft hover:brightness-105 active:scale-[0.98];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-soft;
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-aurora-indigo focus:ring-4 focus:ring-aurora-indigo/10;
+  }
+
+  .section-eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-aurora-indigo;
+  }
+}
+
+/* Futuristic glow accents used sparingly for the "freedom / future" feel */
+.glow-ring {
+  box-shadow: 0 0 0 1px rgba(91, 91, 240, 0.15), 0 20px 60px -25px rgba(91, 91, 240, 0.5);
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #5b5bf0, #8b5cf6 45%, #b9740a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

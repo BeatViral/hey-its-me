@@ -1,0 +1,27 @@
+{
+  "name": "hey-its-me",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hey It's Me — an AI proxy that calls, messages, follows up, and summarizes on your behalf while always disclosing it is an AI. Never impersonates. Always represents.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "export": "next build"
+  },
+  "dependencies": {
+    "next": "^14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.10",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.39",
+    "tailwindcss": "3.4.6",
+    "typescript": "5.5.3"
+  }
+}
